@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://liquibase.org"
+        xmlns:xsi="http://w3.org"
+        xsi:schemaLocation="http://liquibase.org
+        http://liquibase.org/databaseChangeLog-4.1.xsd">
+
+    <changeSet id="1-create-dynamic-rules-table" author="SoloTeam">
+        <createTable tableName="dynamic_rules">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="product_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_text" type="VARCHAR(2000)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2-create-rule-conditions-table" author="SoloTeam">
+        <createTable tableName="rule_conditions">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="query_type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="negate" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="rule_id" type="UUID">
+                <constraints foreignKeyName="fk_condition_rule" referencedTableName="dynamic_rules" referencedColumnNames="id"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3-create-condition-arguments-table" author="SoloTeam">
+        <createTable tableName="condition_arguments">
+            <column name="condition_id" type="UUID">
+                <constraints foreignKeyName="fk_argument_condition" referencedTableName="rule_conditions" referencedColumnNames="id"/>
+            </column>
+            <column name="argument" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
+
