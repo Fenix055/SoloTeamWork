@@ -1,0 +1,80 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1-create-dynamic-rules-table
+      author: SoloTeam
+      changes:
+        - createTable:
+            tableName: dynamic_rules
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: product_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: product_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: product_text
+                  type: VARCHAR(2000)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 2-create-rule-conditions-table
+      author: SoloTeam
+      changes:
+        - createTable:
+            tableName: rule_conditions
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: query_type
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: negate
+                  type: BOOLEAN
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rule_id
+                  type: UUID
+                  constraints:
+                    foreignKeyName: fk_condition_rule
+                    referencedTableName: dynamic_rules
+                    referencedColumnNames: id
+
+  - changeSet:
+      id: 3-create-condition-arguments-table
+      author: SoloTeam
+      changes:
+        - createTable:
+            tableName: condition_arguments
+            columns:
+              - column:
+                  name: condition_id
+                  type: UUID
+                  constraints:
+                    foreignKeyName: fk_argument_condition
+                    referencedTableName: rule_conditions
+                    referencedColumnNames: id
+              - column:
+                  name: argument
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
