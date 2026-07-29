@@ -8,6 +8,12 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Движок-вычислитель предикатов динамических правил.
+ * Выполняет разбор JSON/Entity условий, сопоставляет строковые типы запросов
+ * с методами репозитория и производит финальные математические и логические операции.
+ */
+
 @Component
 public class DynamicRuleEvaluator {
 
@@ -16,6 +22,15 @@ public class DynamicRuleEvaluator {
     public DynamicRuleEvaluator(RecommendationRepository repository) {
         this.repository = repository;
     }
+
+    /**
+     * Вычисляет логический результат (true/false) для одного динамического условия.
+     *
+     * @param userId уникальный идентификатор анализируемого пользователя
+     * @param condition сущность {@link RuleConditionEntity}, содержащая тип запроса, аргументы и флаг negate
+     * @return истинность выполнения данного критерия с учетом инверсии
+     * @throws IllegalArgumentException если передан неизвестный тип query или неподдерживаемый оператор
+     */
 
     public boolean evaluateCondition(UUID userId, RuleConditionEntity condition) {
         boolean result = false;

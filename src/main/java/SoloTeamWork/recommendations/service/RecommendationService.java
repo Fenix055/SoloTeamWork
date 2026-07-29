@@ -14,6 +14,11 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.ArrayList;
 
+/**
+ * Отвечает за координацию процесса проверки: опрашивает встроенные жестко закодированные
+ * правила, а также динамические правила, загруженные из PostgreSQL.
+ */
+
 @Service
 public class RecommendationService {
 
